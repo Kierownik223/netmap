@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ÆTHER-NET Interactive map</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+</head>
+<body>
+	<div id="main"></div>
+	<script>
+		(function () {
+			const dataset = new vis.DataSet([
+				{
+					id: 10,
+					label: 'MARMAK HQ router',
+					title: 'a',
+					description: `æææ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+				{
+					id: 11,
+					label: 'KTW Server',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+				{
+					id: 20,
+					label: 'Bubbleam.pl HQ Router',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+				{
+					id: 21,
+					label: 'Bubbleam.pl Server',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+				{
+					id: 30,
+					label: 'Mail Server',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+				{
+					id: 40,
+					label: 'CiscoSzpont-Out Server',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'https://marmak.net.pl/images/Kierownik223.png',
+					size: 50
+				},
+			]);
+			const edges = new vis.DataSet([
+				{ from: 10, to: 11 },
+				{ from: 10, to: 20 },
+				{ from: 20, to: 21 },
+				{ from: 10, to: 30 },
+				{ from: 10, to: 40 },
+				{ from: 30, to: 40 },
+			]);
+			const parent = document.getElementById('main');
+			const nodes = { nodes: dataset, edges: edges };
+			const options = { 
+				physics: {
+					barnesHut: {
+						gravitationalConstant: -10000,
+						springConstant: .01,
+						springLength: 100
+					}
+				}, 
+				nodes: {
+					shape: 'image',
+					size: 40,
+					font: {
+						size: 14,
+						color: '#fff'
+					}
+				},
+				interaction: {
+					dragNodes: true,
+					dragView: true,
+					zoomView: true
+				},
+				layout: {
+					randomSeed: 2137,
+					improvedLayout: true
+				}
+			};
+			const network = new vis.Network(parent, nodes, options);
+			
+			network.on('click', function (e) {
+				if (e.nodes.length > 0) {
+					const node = dataset.get(e.nodes[0]);
+					alert(node.description);
+				}
+			});
+		})();
+	</script>
+</body>
+</html>
