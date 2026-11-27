@@ -9,6 +9,10 @@
 </head>
 <body>
 	<div id="main"></div>
+	<div id="details" style="display: none;">
+		<h2 id="title"></h2>
+		<p id="description"></p>
+	</div>
 	<script>
 		(function () {
 			const dataset = new vis.DataSet([
@@ -18,8 +22,8 @@
 					title: 'a',
 					description: `æææ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'router.png',
+					size: 30
 				},
 				{
 					id: 11,
@@ -27,8 +31,17 @@
 					title: 'KTW Server',
 					description: `æ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'server.png',
+					size: 30
+				},
+				{
+					id: 12,
+					label: 'FirmaX-R1',
+					title: 'KTW Server',
+					description: `æ`,
+					shape: 'image',
+					image: 'router.png',
+					size: 30
 				},
 				{
 					id: 20,
@@ -36,8 +49,8 @@
 					title: 'KTW Server',
 					description: `æ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'router.png',
+					size: 30
 				},
 				{
 					id: 21,
@@ -45,8 +58,8 @@
 					title: 'KTW Server',
 					description: `æ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'server.png',
+					size: 30
 				},
 				{
 					id: 30,
@@ -54,8 +67,8 @@
 					title: 'KTW Server',
 					description: `æ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'server.png',
+					size: 30
 				},
 				{
 					id: 40,
@@ -63,12 +76,13 @@
 					title: 'KTW Server',
 					description: `æ`,
 					shape: 'image',
-					image: 'https://marmak.net.pl/images/Kierownik223.png',
-					size: 50
+					image: 'server.png',
+					size: 30
 				},
 			]);
 			const edges = new vis.DataSet([
 				{ from: 10, to: 11 },
+				{ from: 12, to: 10 },
 				{ from: 10, to: 20 },
 				{ from: 20, to: 21 },
 				{ from: 10, to: 30 },
@@ -87,7 +101,7 @@
 				}, 
 				nodes: {
 					shape: 'image',
-					size: 40,
+					size: 30,
 					font: {
 						size: 14,
 						color: '#fff'
@@ -104,11 +118,18 @@
 				}
 			};
 			const network = new vis.Network(parent, nodes, options);
+			const details = document.getElementById('details');
+			const title = document.getElementById('title');
+			const description = document.getElementById('description');
 			
 			network.on('click', function (e) {
 				if (e.nodes.length > 0) {
+					details.style.display = 'block';
 					const node = dataset.get(e.nodes[0]);
-					alert(node.description);
+					title.innerText = node.title;
+					description.innerHTML = node.description;
+				} else {
+					details.style.display = 'none';
 				}
 			});
 		})();
