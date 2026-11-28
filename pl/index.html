@@ -1,350 +1,71 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Interaktywna mapa sieci ÆTHER-NET</title>
-	<link rel="stylesheet" href="/static/style.css">
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="shortcut icon" href="/static/favicon.png" type="image/x-icon">
+    <link rel="icon" type="image/png" href="/static/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon.png" />
+
+    <meta property="og:title" content="ÆTHER-NET">
+    <meta property="og:description" content="Amatorska sieć komputerowa ÆTHER-NET">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/static/favicon.png">
+    <meta property="og:locale" content="pl">
+    <meta property="og:site_name" content="Sieć ÆTHER">
+    <meta name="description" content="Amatorska sieć komputerowa ÆTHER-NET">
+
+    <title>ÆTHER-NET</title>
+    <link rel="stylesheet" href="/static/oledmatrix.css">
 </head>
-
 <body>
-	<div id="main"></div>
-	<div id="details" style="visibility: hidden; opacity: 0;">
-		<h2><button id="close">×</button><span id="title"></span></h2>
-		<p id="description"></p>
-	</div>
-	<div style="display: none;">
-		<div id="10">
-			<p>Router pełni rolę &quot;centrum routingu&quot; w sieci. Łączy serwer Katowice z Internetem oraz zapewnia łączność sieci æther z siecią lokalną MARMAK.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.42.69.1/24</li>
-				<li>10.254.254.1/30</li>
-				<li>10.8.0.3/32</li>
-				<li>192.168.0.200/24</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>fd42:69::1/64</li>
-				<li>2a01:111f:4514::1/64</li>
-				<li>2a01:111f:4514:1::1/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Serwer Katowice (kablem Ethernet)</li>
-				<li>Router siedziby Bubbleam.pl (WireGuard po IPv4)</li>
-				<li>Serwer pocztowy (WireGuard po IPv6)</li>
-				<li>Serwer CiscoSzpont-Out (WireGuard po IPv6)</li>
-				<li>FirmaX-R1 (kablem Ethernet)</li>
-			</ul>
-		</div>
-		<div id="11">
-			<p>Serwer pełni rolę głównej bazy danych, świadczy praktycznie każdą usługę oraz jest głównym serwerem danych dla MARMAK.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.254.254.2/30</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>2a01:111f:4514::2137:2122/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Router siedziby MARMAK (kablem Ethernet)</li>
-			</ul>
-		</div>
-		<div id="12">
-			<p>Router jest sercem sieci eksperymentalnego dostawcy internetu (ISP), zwanym Firmą X. Świadczy on dostęp do Internetu kilku lokalnym klientom oraz, poprzez tunel EoIP idący przez pół Polski, świadczy też usługi Grupie Karmelek S.A.</p>
-			<p>Ma dostęp do Internetu za sprawą 1) Tunelu DS-Lite połączonego z routerem Orange w Łodzi i 2) Tunelem L2TP do serwera CiscoSzpont-Out, który to z kolei ma dostęp do Internetu za sprawą TunnelBroker od Hurricane Electric.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>192.168.0.245/24</li>
-				<li>10.67.67.2/24</li>
-				<li>155.252.44.1/32</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>2a01:111f:4514:1::2122/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Router siedziby MARMAK (kablem Ethernet)</li>
-				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
-			</ul>
-		</div>
-		<div id="20">
-			<p>Ten router jest własnością i jest operowany przez <a href="mailto:frakom@bubbleam.pl">Franka z Bubbleam.pl</a>. Jest używany jako brama między siecią lokalną, i tym samym serwerem Bubbleam.pl, a resztą sieci æther.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.0.0.1/24</li>
-				<li>10.8.0.1/24</li>
-			</ul>
-			Ten host nie posiada jeszcze łączności w standardzie IPv6.
-			<br>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Router siedziby MARMAK (WireGuard po IPv4)</li>
-				<li>Serwer Bubbleam.pl (kablem Ethernet)</li>
-			</ul>
-		</div>
-		<div id="21">
-			<p>Ten serwer jest własnością i jest operowany przez <a href="mailto:frakom@bubbleam.pl">Franka z Bubbleam.pl</a>. Jest serwerem produkcyjnym usługi <a href="https://dl.marmak.net.pl">MARMAK Mirror</a>, ale również świadczy usługi dla <a href="https://bubbleam.pl">Bubbleam.pl</a>.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.0.0.91/24</li>
-			</ul>
-			Ten host nie posiada jeszcze łączności w standardzie IPv6.
-			<br>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Serwer Bubbleam.pl (kablem Ethernet)</li>
-			</ul>
-		</div>
-		<div id="30">
-			<p>Ten serwer jest głównym serwerem pocztowym dla adresów w domenach @marmak.net.pl i @kier.ovh. Jest także używany do świadczenia kilku niskopriorytetowych stron oraz interfejsu WWW poczty.</p>
-			<p>Jest serwerem wirtualnym Oracle zlokalizowanym we Frankfurcie nad Menem w Niemczech.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.42.70.1/24</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>fd42:70::1/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Router siedziby MARMAK (WireGuard po IPv6)</li>
-				<li>Serwer CiscoSzpont-Out (WireGuard po IPv6)</li>
-			</ul>
-		</div>
-		<div id="40">
-			<p>Ten serwer pełni rolę dostępu do Internetu dla eksperymentalnego dostawcy Internetu, zwanym Firmą X. Niejako mostkuje on ruch z L2TP na 6in4, wymagane przez Hurricane Electric.
-			<p>Jest serwerem wirtualnym Oracle zlokalizowanym we Frankfurcie nad Menem w Niemczech.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.42.71.1/24</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>fd42:71::1/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Router siedziby MARMAK (WireGuard po IPv6)</li>
-				<li>Serwer pocztowy (WireGuard po IPv6)</li>
-			</ul>
-		</div>
-		<div id="50">
-			<p>Ten router jest własnością <a href="https://mily.ovh">milego</a> i jest używany w jego miejscu zamieszkania/siedzibie Grupy Karmelek S.A.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>10.67.67.1/24</li>
-				<li>155.252.45.4/32</li>
-				<li>192.168.1.1/24</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>2a01:110f:4e02:e600::/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Serwer mily.ovh (kablem Ethernet)</li>
-				<li>FirmaX-R1 (przez PPPoE po EoIPv6)</li>
-			</ul>
-		</div>
-		<div id="51">
-			<p>Ten serwer świadczy stronę <a href="https://mily.ovh">mily.ovh</a> i inne powiązane usługi Grupy Karmelek S.A.</p>
-			Adresy IPv4 w sieci:
-			<ul>
-				<li>192.168.1.100/24</li>
-			</ul>
-			Adresy IPv6 w sieci:
-			<ul>
-				<li>2a01:110f:4e02:e600:cad3:ffff:fe99:1428/64</li>
-			</ul>
-			Bezpośrednie połączenia:
-			<ul>
-				<li>Grupa Karmelek S.A. (kablem Ethernet)</li>
-			</ul>
-		</div>
-	</div>
-	<script>
-		(function () {
-			const dataset = new vis.DataSet([
-				{
-					id: 10,
-					label: 'Router siedziby MARMAK',
-					title: 'GL.iNet GL-MT6000',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 11,
-					label: 'Serwer Katowice',
-					title: 'Serwer Katowice',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 12,
-					label: 'FirmaX-R1',
-					title: 'MikroTik RB951G-2HnD',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 20,
-					label: 'Router siedziby Bubbleam.pl',
-					title: 'balerouter',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 21,
-					label: 'Serwer Bubbleam.pl',
-					title: 'Serwer Bubbleam.pl',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 30,
-					label: 'Serwer pocztowy',
-					title: 'Serwer pocztowy',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 40,
-					label: 'CiscoSzpont-Out',
-					title: 'CiscoSzpont-Out',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 50,
-					label: 'Grupa Karmelek S.A.',
-					title: 'MikroTik hAP ax²',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 51,
-					label: 'Serwer mily.ovh',
-					title: 'HP EliteDesk 705 G3',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-			]);
-			const edges = new vis.DataSet([
-				{ from: 10, to: 11, label: "Kabel Ethernet", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
-				{ from: 12, to: 10, label: "Kabel Ethernet", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
-				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
-				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
-				{ from: 10, to: 20, label: "WireGuard przez IPv4", description: "10.8.0.0/24", arrows: "to" },
-				{ from: 20, to: 21, label: "Kabel Ethernet", description: "10.0.0.0/24" },
-				{ from: 10, to: 30, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
-				{ from: 10, to: 40, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
-				{ from: 30, to: 40, label: "WireGuard przez IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
-				{ from: 50, to: 51, label: "Kabel Ethernet", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
-			]);
-			const parent = document.getElementById('main');
-			const nodes = { nodes: dataset, edges: edges };
-			const options = {
-				physics: {
-					barnesHut: {
-						gravitationalConstant: -10000,
-						springConstant: .01,
-						springLength: 100
-					}
-				},
-				nodes: {
-					shape: 'image',
-					size: 30,
-					font: {
-						face: 'Rubik',
-						size: 14,
-						color: '#fff',
-						strokeWidth: 0,
-					},
-				},
-				edges: {
-					arrows: 'to, from',
-					font: {
-						face: 'Rubik',
-						size: 14,
-						color: '#fff',
-						strokeWidth: 0,
-					},
-					scaling: {
-						label: true,
-					},
-					shadow: false,
-				},
-				interaction: {
-					dragNodes: true,
-					dragView: true,
-					zoomView: true
-				},
-				layout: {
-					randomSeed: 31,
-					improvedLayout: true
-				}
-			};
-			const network = new vis.Network(parent, nodes, options);
-			const details = document.getElementById('details');
-			const title = document.getElementById('title');
-			const description = document.getElementById('description');
-			const closeButton = document.getElementById('close');
-
-			closeButton.addEventListener('click', function (e) {
-				closeButton.style.visibility = 'hidden';
-				details.style.visibility = 'hidden';
-				details.style.opacity = 0;
-				network.unselectAll();
-			});
-
-			network.on('click', function (e) {
-				if (e.nodes.length > 0) {
-					details.style.visibility = 'visible';
-					closeButton.style.visibility = 'visible';
-					details.style.opacity = 1;
-					const node = dataset.get(e.nodes[0]);
-					title.innerText = node.title;
-					const descriptionElement = document.getElementById(node.id);
-					if (descriptionElement) {
-						description.innerHTML = descriptionElement.innerHTML;
-					} else {
-						description.innerHTML = node.description;
-					}
-				} else if (e.edges.length == 1) {
-					const edge = edges.get(e.edges[0])
-					alert(edge.description);
-				} else {
-					details.style.visibility = 'hidden';
-				}
-			});
-		})();
-	</script>
+    <div class="container">
+        <div class="header">
+            <h1><span><img src="/static/logo.svg" class="icon">Sieć ÆTHER</span></h1>
+            <a href="#o-sieci">O sieci</a> |
+            <a href="#zalozenia">Założenia</a> |
+            <a href="#sprzet">Sprzęt</a> |
+            <a href="#zastosowania">Zastosowania</a>
+        </div>
+        <div class="main">
+            <h2 id="o-sieci">O sieci</h2>
+            <h3>Nazwa</h3>
+            <p>Nazwa sieci pochodzi od staroangielskiego określenia na niebo, brzmiącego <i>aether</i>, stylizowane jako <i>æther</i>.</p>
+            <p>Stwierdzenie to jest zarówno nawiązaniem do niebiańskiej postaci tejże sieci, gdyż jest ona czymś trudno osiągalnym dla wielu nastoletnich entuzjastów, jak i nawiązaniem do topologii sieci, gdzie docelowo każdy host jest połączony z każdym, co tworzy infrastrukturę podobną do pierwszych iteracji protokołu Ethernet.</p>
+            <h3>Historia</h3>
+            <p>Sieć niejako rozpoczęła działanie w momencie kiedy <a href="https://kier.ovh">Kierownik</a> zanabył Router Cisco 897VA (bez zasilacza), natomiast wtedy była ona jedynie projektem w jego pokoju.</p>
+            <p>Poważny start sieci datuje się na listopad 2026, miesiąc, w którym <a href="https://mily.ovh">mily</a> połączył się z nowym routerem Kierownika &mdash; MikroTikiem RB951G-2HnD za pomocą EoIP i stał się pierwszym uosobionym klientem Firmy X.</p>
+            <p>Był to też miesiąc, w którym Kierownik po raz pierwszy miał okazję wdrażać IPv6 na prawdziwej sieci oraz spiął tunele z <a href="https://bubbleam.pl">Bubbleam.pl</a> oraz serwerami MARMAK w Niemczech.</p>
+            <h2 id="zalozenia">Założenia</h2>
+            <p>Całe przedsięwzięcie obrało sobie kilka kluczowych założeń:</p>
+            <ul>
+                <li>(przede wszystkim) <b>Nauka</b>: sieć powinna stanowić miejsce do nauki nowoczesnych technologii oraz do rozwoju i testów skomplikowanych standardów</li>
+                <li><b>Prostota tłumaczenia</b>: sieć powinna być przejrzysta aby zachęcić nowych uczestników do współpracy</li>
+                <li><b>Gruntowna dokumentacja</b>: duże zmiany w sieci powinny być dokumentowane oraz każdy host w sieci powinien być jawnie zadeklarowany</li>
+                <li><b>Bezpieczeństwo</b>: szyfrowanie między punktami wymiany danych, blokady nieautoryzowanych użytkowników i traktowanie ruchu jako obcy</li>
+                <li><b>Podatność na błędy</b>: awaria jednego z routerów nie powinna powodować dziur w sieci</li>
+            </ul>
+            <h2 id="sprzet">Sprzęt</h2>
+            <p>Sieć składa się z wielu urządzeń końcowych różnych producentów oraz wielu typów połączeń. Aby lepiej to całe zobrazować, postanowiliśmy stworzyć interaktywną mapę sieci, dostępną poniżej</p>
+            <iframe src="netmap.html" frameborder="0"></iframe>
+            <a href="netmap.html" target="_blank">Kliknij tutaj, aby otworzyć mapę w nowej karcie</a>
+            <h2 id="zastosowania">Zastosowania sieci</h2>
+            <p>Sieć sama w sobie nie pełni żadnej krytycznej roli w funkcjonowaniu MARMAK oraz członków sieci, natomiast:</p>
+            <ul>
+                <li><b>Zapewnia ona bezpieczną komunikację</b> pomiędzy kluczowymi punktami infrastruktury</li>
+                <li><b>Pozwala ona na eksperymentowanie</b> co jest kluczowe w ścieżkach naszych karier</li>
+                <li>Czasami <b>poprawia czas odpowiedzi</b> poprzez tunelowanie IPv4 w IPv6</li>
+                <li><b>Łączy ona bezpośrednio</b> dobrych znajomych, co też pozytywnie wpływa na relacje :)</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <center>
+                Powered by HinduFuture and Grupa Karmelek S.A.
+            </center>
+        </div>
+    </div>
 </body>
-
 </html>
