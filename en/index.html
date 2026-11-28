@@ -2,350 +2,45 @@
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ÆTHER-NET Interactive map</title>
-	<link rel="stylesheet" href="/static/style.css">
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="shortcut icon" href="/static/favicon.png" type="image/x-icon">
+    <link rel="icon" type="image/png" href="/static/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon.png" />
+
+    <meta property="og:title" content="ÆTHER-NET">
+    <meta property="og:description" content="Amateur computer network, codename ÆTHER-NET">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/static/favicon.png">
+    <meta property="og:locale" content="en">
+    <meta property="og:site_name" content="ÆTHER-NETwork">
+    <meta name="description" content="Amateur computer network, codename ÆTHER-NET">
+
+    <title>ÆTHER-NET</title>
+    <link rel="stylesheet" href="/static/oledmatrix.css">
 </head>
 
 <body>
-	<div id="main"></div>
-	<div id="details" style="visibility: hidden; opacity: 0;">
-		<h2><button id="close">×</button><span id="title"></span></h2>
-		<p id="description"></p>
-	</div>
-	<div style="display: none;">
-		<div id="10">
-			<p>This device serves as the &quot;central hub&quot; for the network. It is the main router for the MARMAK
-				Headquarters which provides connectivity to the LAN of MARMAK.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.42.69.1/24</li>
-				<li>10.254.254.1/30</li>
-				<li>10.8.0.3/32</li>
-				<li>192.168.0.200/24</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>fd42:69::1/64</li>
-				<li>2a01:111f:4514::1/64</li>
-				<li>2a01:111f:4514:1::1/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>KTW server (over an Ethernet cable)</li>
-				<li>Bubbleam.pl HQ Router (over IPv4 WireGuard)</li>
-				<li>Mail server (over IPv6 WireGuard)</li>
-				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
-				<li>FirmaX-R1 (over an Ethernet cable)</li>
-			</ul>
-		</div>
-		<div id="11">
-			<p>This server is the main database host, provides most services, aside from the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> site, and serves as the MARMAK HQ data server.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.254.254.2/30</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>2a01:111f:4514::2137:2122/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>MARMAK HQ router (over an Ethernet cable)</li>
-			</ul>
-		</div>
-		<div id="12">
-			<p>This router is the heart of an experimental Internet Service Provider called by its codename &quot;Firma X&quot;. It is currently providing IPv4 and IPv6 Internet access to several local peers, as well as to Grupa Karmelek S.A. over an EoIPv6 link going thru half of Poland.</p>
-			<p>Its Internet access is sourced thru 1) a DS-Lite tunnel to an Orange Poland AFTR in Łodź and 2) an L2TP tunnel thru which IPv6 traffic is routed out to Hurricane Electric's TunnelBroker service.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>192.168.0.245/24</li>
-				<li>10.67.67.2/24</li>
-				<li>155.252.44.1/32</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>2a01:111f:4514:1::2122/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>MARMAK HQ router (over an Ethernet cable)</li>
-				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
-			</ul>
-		</div>
-		<div id="20">
-			<p>This router is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is used as a bridge between the network of the Bubbleam.pl server and the wider æther.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.0.0.1/24</li>
-				<li>10.8.0.1/24</li>
-			</ul>
-			This host is yet to have adopted any IPv6 connectivity.
-			<br>
-			Direct peers:
-			<ul>
-				<li>MARMAK HQ router (over IPv4 WireGuard)</li>
-				<li>Bubbleam.pl server (over an Ethernet cable)</li>
-			</ul>
-		</div>
-		<div id="21">
-			<p>This server is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> server, as well as providing services for <a href="https://bubbleam.pl">Bubbleam.pl</a></p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.0.0.91/24</li>
-			</ul>
-			This host is yet to have adopted any IPv6 connectivity.
-			<br>
-			Direct peers:
-			<ul>
-				<li>Bubbleam.pl server (over an Ethernet cable)</li>
-			</ul>
-		</div>
-		<div id="30">
-			<p>This server acts as the primary mail server for @marmak.net.pl and @kier.ovh e-mail addresses. It is also used to host a few low-priority websites and the web mail interface.</p>
-			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.42.70.1/24</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>fd42:70::1/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
-				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
-			</ul>
-		</div>
-		<div id="40">
-			<p>This server acts as the IPv6 upstream for the experimental Internet Service Provider codename &quot;Firma X&quot;. It is a bridge between 6in4 and L2TP, over which the Firma X router connects.
-			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.42.71.1/24</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>fd42:71::1/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
-				<li>Mail server (over IPv6 WireGuard)</li>
-			</ul>
-		</div>
-		<div id="50">
-			<p>This router is owned and operated by <a href="https://mily.ovh">mily</a> and used at his residence/Grupa Karmelek S.A. Headquarters.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>10.67.67.1/24</li>
-				<li>155.252.45.4/32</li>
-				<li>192.168.1.1/24</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>2a01:110f:4e02:e600::/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>mily.ovh server (over an Ethernet cable)</li>
-				<li>FirmaX-R1 (over PPPoE over EoIPv6)</li>
-			</ul>
-		</div>
-		<div id="51">
-			<p>This server provides the <a href="https://mily.ovh">mily.ovh</a> website and related services from Grupa Karmelek S.A.</p>
-			IPv4 addresses on the network:
-			<ul>
-				<li>192.168.1.100/24</li>
-			</ul>
-			IPv6 addresses on the network:
-			<ul>
-				<li>2a01:110f:4e02:e600:cad3:ffff:fe99:1428/64</li>
-			</ul>
-			Direct peers:
-			<ul>
-				<li>Grupa Karmelek S.A. (over an Ethernet cable)</li>
-			</ul>
-		</div>
-	</div>
-	<script>
-		(function () {
-			const dataset = new vis.DataSet([
-				{
-					id: 10,
-					label: 'MARMAK HQ router',
-					title: 'GL.iNet GL-MT6000',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 11,
-					label: 'KTW server',
-					title: 'KTW server',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 12,
-					label: 'FirmaX-R1',
-					title: 'MikroTik RB951G-2HnD',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 20,
-					label: 'Bubbleam.pl HQ Router',
-					title: 'balerouter',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 21,
-					label: 'Bubbleam.pl server',
-					title: 'Bubbleam.pl server',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 30,
-					label: 'Mail server',
-					title: 'Mail server',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 40,
-					label: 'CiscoSzpont-Out server',
-					title: 'CiscoSzpont-Out server',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-				{
-					id: 50,
-					label: 'Grupa Karmelek S.A.',
-					title: 'MikroTik hAP ax²',
-					description: undefined,
-					shape: 'image',
-					image: '/static/router.png',
-					size: 30
-				},
-				{
-					id: 51,
-					label: 'mily.ovh server',
-					title: 'HP EliteDesk 705 G3',
-					description: undefined,
-					shape: 'image',
-					image: '/static/server.png',
-					size: 30
-				},
-			]);
-			const edges = new vis.DataSet([
-				{ from: 10, to: 11, label: "Ethernet cable", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
-				{ from: 12, to: 10, label: "Ethernet cable", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
-				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
-				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
-				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.8.0.0/24", arrows: "to" },
-				{ from: 20, to: 21, label: "Ethernet cable", description: "10.0.0.0/24" },
-				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
-				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
-				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
-				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
-			]);
-			const parent = document.getElementById('main');
-			const nodes = { nodes: dataset, edges: edges };
-			const options = {
-				physics: {
-					barnesHut: {
-						gravitationalConstant: -10000,
-						springConstant: .01,
-						springLength: 100
-					}
-				},
-				nodes: {
-					shape: 'image',
-					size: 30,
-					font: {
-						face: 'Rubik',
-						size: 14,
-						color: '#fff',
-						strokeWidth: 0,
-					},
-				},
-				edges: {
-					arrows: 'to, from',
-					font: {
-						face: 'Rubik',
-						size: 14,
-						color: '#fff',
-						strokeWidth: 0,
-					},
-					scaling: {
-						label: true,
-					},
-					shadow: false,
-				},
-				interaction: {
-					dragNodes: true,
-					dragView: true,
-					zoomView: true
-				},
-				layout: {
-					randomSeed: 31,
-					improvedLayout: true
-				}
-			};
-			const network = new vis.Network(parent, nodes, options);
-			const details = document.getElementById('details');
-			const title = document.getElementById('title');
-			const description = document.getElementById('description');
-			const closeButton = document.getElementById('close');
-
-			closeButton.addEventListener('click', function (e) {
-				closeButton.style.visibility = 'hidden';
-				details.style.visibility = 'hidden';
-				details.style.opacity = 0;
-				network.unselectAll();
-			});
-
-			network.on('click', function (e) {
-				if (e.nodes.length > 0) {
-					details.style.visibility = 'visible';
-					closeButton.style.visibility = 'visible';
-					details.style.opacity = 1;
-					const node = dataset.get(e.nodes[0]);
-					title.innerText = node.title;
-					const descriptionElement = document.getElementById(node.id);
-					if (descriptionElement) {
-						description.innerHTML = descriptionElement.innerHTML;
-					} else {
-						description.innerHTML = node.description;
-					}
-				} else if (e.edges.length == 1) {
-					const edge = edges.get(e.edges[0])
-					alert(edge.description);
-				} else {
-					details.style.visibility = 'hidden';
-				}
-			});
-		})();
-	</script>
+    <div class="container">
+        <div class="header">
+            <h1><span><img src="/static/logo.svg" class="icon">ÆTHER-NETwork</span></h1>
+            <a href="#o-sieci">About network</a> |
+            <a href="#zalozenia">Goals</a> |
+            <a href="#sprzet">Hardware</a> |
+            <a href="#zastosowania">Uses</a>
+        </div>
+        <div class="main">
+            <h2>Coming soon!</h2>
+        </div>
+        <div class="footer">
+            <center>
+                Powered by HinduFuture and Grupa Karmelek S.A.
+            </center>
+        </div>
+    </div>
 </body>
 
 </html>
