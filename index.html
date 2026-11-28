@@ -75,6 +75,21 @@
 				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
 			</ul>
 		</div>
+		<div id="51">
+			<p>This server provides the website <a href="https://mily.ovh">mily.ovh</a> and related services from Grupa Karmelek S.A.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>192.168.1.100/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>2a01:110f:4e02:e600:cad3:ffff:fe99:1428/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>Grupa Karmelek S.A. (over an Ethernet cable)</li>
+			</ul>
+		</div>
 	</div>
 	<script>
 		(function () {
@@ -151,6 +166,15 @@
 					image: 'router.png',
 					size: 30
 				},
+				{
+					id: 51,
+					label: 'mily.ovh server',
+					title: 'HP EliteDesk 705 G3',
+					description: undefined,
+					shape: 'image',
+					image: 'server.png',
+					size: 30
+				},
 			]);
 			const edges = new vis.DataSet([
 				{ from: 10, to: 11, label: "Cat.6 cable", description: "10.254.254.0/30" },
@@ -162,6 +186,7 @@
 				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24" },
 				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24" },
 				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24" },
+				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };
@@ -199,7 +224,7 @@
 					zoomView: true
 				},
 				layout: {
-					randomSeed: 21222,
+					randomSeed: 31,
 					improvedLayout: true
 				}
 			};
