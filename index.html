@@ -12,9 +12,8 @@
 <body>
 	<div id="main"></div>
 	<div id="details" style="display: none;">
-		<h2 id="title"></h2>
+		<h2><button id="close">×</button><span id="title"></span></h2>
 		<p id="description"></p>
-
 	</div>
 	<div style="display: none;">
 		<div id="10">
@@ -235,6 +234,12 @@
 			const details = document.getElementById('details');
 			const title = document.getElementById('title');
 			const description = document.getElementById('description');
+			const closeButton = document.getElementById('close');
+
+			closeButton.addEventListener('click', function (e) {
+				details.style.display = 'none';
+				network.unselectAll();
+			});
 
 			network.on('click', function (e) {
 				if (e.nodes.length > 0) {

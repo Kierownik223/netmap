@@ -19,8 +19,32 @@ body {
 }
 
 #details {
+	padding: 10px;
 	color: #fff;
-	background-color: #000;
+	background-color: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(4px);
 	z-index: 1000;
 	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+#close {
+    height: 1.5em;
+    width: 1.5em;
+    padding: 0;
+    margin-right: 5px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 0px;
+    border: #f00 solid 1px;
+    font-size: 0.75em;
+    line-height: 1;
+    text-align: center;
+	transition: all ease-in-out .25s;
+}
+
+#close:hover {
+    background-color: #f00;
+	color: #000;
 }
