@@ -34,16 +34,15 @@
 			</ul>
 			Direct peers:
 			<ul>
-				<li>KTW Server (over a Cat. 6 cable)</li>
+				<li>KTW server (over an Ethernet cable)</li>
 				<li>Bubbleam.pl HQ Router (over IPv4 WireGuard)</li>
-				<li>Mail Server (over IPv6 WireGuard)</li>
-				<li>CiscoSzpont-Out Server (over IPv6 WireGuard)</li>
-				<li>FirmaX-R1 (over a Cat. 5e cable)</li>
+				<li>Mail server (over IPv6 WireGuard)</li>
+				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
+				<li>FirmaX-R1 (over an Ethernet cable)</li>
 			</ul>
 		</div>
 		<div id="11">
-			<p>This server is the main database host, provides most services, aside from the production <a
-					href="https://dl.marmak.net.pl">MARMAK Mirror</a> site, and serves as the MARMAK HQ data server.</p>
+			<p>This server is the main database host, provides most services, aside from the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> site, and serves as the MARMAK HQ data server.</p>
 			IPv4 addresses on the network:
 			<ul>
 				<li>10.254.254.2/30</li>
@@ -54,7 +53,7 @@
 			</ul>
 			Direct peers:
 			<ul>
-				<li>MARMAK HQ router (over a Cat. 6 cable)</li>
+				<li>MARMAK HQ router (over an Ethernet cable)</li>
 			</ul>
 		</div>
 		<div id="12">
@@ -63,6 +62,8 @@
 			IPv4 addresses on the network:
 			<ul>
 				<li>192.168.0.245/24</li>
+				<li>10.67.67.2/24</li>
+				<li>155.252.44.1/32</li>
 			</ul>
 			IPv6 addresses on the network:
 			<ul>
@@ -70,8 +71,88 @@
 			</ul>
 			Direct peers:
 			<ul>
-				<li>MARMAK HQ router (over a Cat. 5e cable)</li>
+				<li>MARMAK HQ router (over an Ethernet cable)</li>
 				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
+			</ul>
+		</div>
+		<div id="20">
+			<p>This router is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is used as a bridge between the network of the Bubbleam.pl server and the wider æther.</p>
+			IPv4 addressess on the network:
+			<ul>
+				<li>10.0.0.1/24</li>
+				<li>10.8.0.1/24</li>
+			</ul>
+			This host is yet to have adopted any IPv6 connectivity.
+			<br>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ router (over IPv4 WireGuard)</li>
+				<li>Bubbleam.pl server (over an Ethernet cable)</li>
+			</ul>
+		</div>
+		<div id="21">
+			<p>This server is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> server, as well as providing services for <a href="https://bubbleam.pl">Bubbleam.pl</a></p>
+			IPv4 addressess on the network:
+			<ul>
+				<li>10.0.0.91/24</li>
+			</ul>
+			This host is yet to have adopted any IPv6 connectivity.
+			<br>
+			Direct peers:
+			<ul>
+				<li>Bubbleam.pl server (over an Ethernet cable)</li>
+			</ul>
+		</div>
+		<div id="30">
+			<p>This server acts as the primary mail server for @marmak.net.pl and @kier.ovh e-mail addresses. It is also used to host a few low-priority websites and the web mail interface.</p>
+			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
+			IPv4 addressess on the network:
+			<ul>
+				<li>10.42.70.1/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>fd42:70::1/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
+				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
+			</ul>
+		</div>
+		<div id="40">
+			<p>This server acts as the IPv6 upstream for the experimental Internet Service Provider codename &quot;Firma X&quot;. It is a bridge between 6in4 and L2TP, over which the Firma X router connects.
+			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
+			IPv4 addressess on the network:
+			<ul>
+				<li>10.42.71.1/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>fd42:71::1/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
+				<li>Mail server (over IPv6 WireGuard)</li>
+			</ul>
+		</div>
+		<div id="50">
+			<p>This router is owned and operated by <a href="https://mily.ovh">mily</a> and used at his residence/Grupa Karmelek S.A. Headquarters.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>10.67.67.1/24</li>
+				<li>155.252.45.4/32</li>
+				<li>192.168.1.1/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>2a01:110f:4e02:e600::/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>mily.ovh server (over an Ethernet cable)</li>
+				<li>FirmaX-R1 (over PPPoE over EoIPv6)</li>
 			</ul>
 		</div>
 		<div id="51">
@@ -104,8 +185,8 @@
 				},
 				{
 					id: 11,
-					label: 'KTW Server',
-					title: 'KTW Server',
+					label: 'KTW server',
+					title: 'KTW server',
 					description: undefined,
 					shape: 'image',
 					image: 'server.png',
@@ -131,8 +212,8 @@
 				},
 				{
 					id: 21,
-					label: 'Bubbleam.pl Server',
-					title: 'Bubbleam.pl Server',
+					label: 'Bubbleam.pl server',
+					title: 'Bubbleam.pl server',
 					description: undefined,
 					shape: 'image',
 					image: 'server.png',
@@ -140,8 +221,8 @@
 				},
 				{
 					id: 30,
-					label: 'Mail Server',
-					title: 'Mail Server',
+					label: 'Mail server',
+					title: 'Mail server',
 					description: undefined,
 					shape: 'image',
 					image: 'server.png',
@@ -149,8 +230,8 @@
 				},
 				{
 					id: 40,
-					label: 'CiscoSzpont-Out Server',
-					title: 'CiscoSzpont-Out Server',
+					label: 'CiscoSzpont-Out server',
+					title: 'CiscoSzpont-Out server',
 					description: undefined,
 					shape: 'image',
 					image: 'server.png',
@@ -176,12 +257,12 @@
 				},
 			]);
 			const edges = new vis.DataSet([
-				{ from: 10, to: 11, label: "Cat.6 cable", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
-				{ from: 12, to: 10, label: "Cat.5e cable", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
+				{ from: 10, to: 11, label: "Ethernet cable", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
+				{ from: 12, to: 10, label: "Ethernet cable", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
 				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
 				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
 				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.8.0.0/24", arrows: "to" },
-				{ from: 20, to: 21, label: "Cat.6 cable", description: "10.0.0.0/24" },
+				{ from: 20, to: 21, label: "Ethernet cable", description: "10.0.0.0/24" },
 				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
 				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
 				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
