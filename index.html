@@ -11,7 +11,7 @@
 
 <body>
 	<div id="main"></div>
-	<div id="details" style="display: none;">
+	<div id="details" style="visibility: hidden; opacity: 0;">
 		<h2><button id="close">×</button><span id="title"></span></h2>
 		<p id="description"></p>
 	</div>
@@ -237,13 +237,17 @@
 			const closeButton = document.getElementById('close');
 
 			closeButton.addEventListener('click', function (e) {
-				details.style.display = 'none';
+				closeButton.style.visibility = 'hidden';
+				details.style.visibility = 'hidden';
+				details.style.opacity = 0;
 				network.unselectAll();
 			});
 
 			network.on('click', function (e) {
 				if (e.nodes.length > 0) {
-					details.style.display = 'block';
+					details.style.visibility = 'visible';
+					closeButton.style.visibility = 'visible';
+					details.style.opacity = 1;
 					const node = dataset.get(e.nodes[0]);
 					title.innerText = node.title;
 					const descriptionElement = document.getElementById(node.id);
@@ -256,7 +260,7 @@
 					const edge = edges.get(e.edges[0])
 					alert(edge.description);
 				} else {
-					details.style.display = 'none';
+					details.style.visibility = 'hidden';
 				}
 			});
 		})();
