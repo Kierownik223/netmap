@@ -58,6 +58,23 @@
 				<li>MARMAK HQ router (over a Cat. 6 cable)</li>
 			</ul>
 		</div>
+		<div id="12">
+			<p>This router is the heart of an experimental Internet Service Provider called by it's codename &quot;Firma X&quot;. It is currently providing IPv4 and IPv6 Internet access to several local peers, as well as to Grupa Karmelek S.A. over an EoIPv6 link going thru half of Poland.</p>
+			<p>Its Internet access is sourced thru 1) a DS-Lite tunnel to an Orange Poland AFTR in Łodź and 2) an L2TP tunnel thru which IPv6 traffic is routed out to Hurricane Electric's TunnelBroker service.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>192.168.0.245/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>[prefix redacted]:1::2122/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ router (over a Cat. 5e cable)</li>
+				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
+			</ul>
+		</div>
 	</div>
 	<script>
 		(function () {
@@ -84,7 +101,7 @@
 					id: 12,
 					label: 'FirmaX-R1',
 					title: 'MikroTik RB951G-2HnD',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'router.png',
 					size: 30
@@ -93,7 +110,7 @@
 					id: 20,
 					label: 'Bubbleam.pl HQ Router',
 					title: 'balerouter',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'router.png',
 					size: 30
@@ -102,7 +119,7 @@
 					id: 21,
 					label: 'Bubbleam.pl Server',
 					title: 'Bubbleam.pl Server',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'server.png',
 					size: 30
@@ -111,7 +128,7 @@
 					id: 30,
 					label: 'Mail Server',
 					title: 'Mail Server',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'server.png',
 					size: 30
@@ -120,7 +137,7 @@
 					id: 40,
 					label: 'CiscoSzpont-Out Server',
 					title: 'CiscoSzpont-Out Server',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'server.png',
 					size: 30
@@ -129,7 +146,7 @@
 					id: 50,
 					label: 'Grupa Karmelek S.A.',
 					title: 'MikroTik hAP ac²',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'router.png',
 					size: 30
@@ -138,6 +155,7 @@
 			const edges = new vis.DataSet([
 				{ from: 10, to: 11, label: "Cat.6 cable", description: "10.254.254.0/30" },
 				{ from: 12, to: 10, label: "Cat.5e cable", description: "192.168.0.0/24" },
+				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
 				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
 				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.8.0.0/24", arrows: "to" },
 				{ from: 20, to: 21, label: "Cat.6 cable", description: "10.0.0.0/24" },
