@@ -132,14 +132,14 @@
 				},
 			]);
 			const edges = new vis.DataSet([
-				{ from: 10, to: 11 },
-				{ from: 12, to: 10 },
-				{ from: 12, to: 50 },
-				{ from: 10, to: 20 },
-				{ from: 20, to: 21 },
-				{ from: 10, to: 30 },
-				{ from: 10, to: 40 },
-				{ from: 30, to: 40 },
+				{ from: 10, to: 11, label: "Cat.6 cable" },
+				{ from: 12, to: 10, label: "Cat.5e cable" },
+				{ from: 12, to: 50, label: "PPPoE/EoIPv6" },
+				{ from: 10, to: 20, label: "WireGuard over IPv4" },
+				{ from: 20, to: 21, label: "Cat.6 cable" },
+				{ from: 10, to: 30, label: "WireGuard over IPv6" },
+				{ from: 10, to: 40, label: "WireGuard over IPv6" },
+				{ from: 30, to: 40, label: "WireGuard over IPv6" },
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };
