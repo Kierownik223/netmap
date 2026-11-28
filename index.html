@@ -12,6 +12,48 @@
 	<div id="details" style="display: none;">
 		<h2 id="title"></h2>
 		<p id="description"></p>
+
+	</div>
+	<div style="display: none;">
+		<div id="10">
+			<p>This device serves as the &quot;central hub&quot; for the network. It is the main router for the MARMAK Headquarters which provides connectivity to the LAN of MARMAK.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>10.42.69.1/24</li>
+				<li>10.254.254.1/30</li>
+				<li>10.8.0.3/32</li>
+				<li>192.168.0.200/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>fd42:69::1/64</li>
+				<li>[prefix redacted]::1/64</li>
+				<li>[prefix redacted]:1::1/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>KTW Server (over a Cat. 6 cable)</li>
+				<li>Bubbleam.pl HQ Router (over IPv4 WireGuard)</li>
+				<li>Mail Server (over IPv6 WireGuard)</li>
+				<li>CiscoSzpont-Out Server (over IPv6 WireGuard)</li>
+				<li>FirmaX-R1 (over a Cat. 5e cable)</li>
+			</ul>
+		</div>
+		<div id="11">
+			<p>This server is the main database host, provides most services, aside from the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> site, and serves as the MARMAK HQ data server.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>10.254.254.2/30</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>[prefix redacted]::2137:2122/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ router (over a Cat. 6 cable)</li>
+			</ul>
+		</div>
 	</div>
 	<script>
 		(function () {
@@ -19,8 +61,8 @@
 				{
 					id: 10,
 					label: 'MARMAK HQ router',
-					title: 'a',
-					description: `æææ`,
+					title: 'GL.iNet GL-MT6000',
+					description: undefined,
 					shape: 'image',
 					image: 'router.png',
 					size: 30
@@ -29,7 +71,7 @@
 					id: 11,
 					label: 'KTW Server',
 					title: 'KTW Server',
-					description: `æ`,
+					description: undefined,
 					shape: 'image',
 					image: 'server.png',
 					size: 30
@@ -127,7 +169,12 @@
 					details.style.display = 'block';
 					const node = dataset.get(e.nodes[0]);
 					title.innerText = node.title;
-					description.innerHTML = node.description;
+					const descriptionElement = document.getElementById(node.id);
+					if (descriptionElement) {
+						description.innerHTML = descriptionElement.innerHTML;
+					} else {
+						description.innerHTML = node.description;
+					}
 				} else {
 					details.style.display = 'none';
 				}
