@@ -42,10 +42,11 @@ body {
     font-size: 0.75em;
     line-height: 1;
     text-align: center;
-	transition: background-color, color ease-in-out .25s;
+	transition: background-color ease-in-out .25s, color ease-in-out .25s;
 }
 
 #close:hover {
     background-color: #f00;
 	color: #000;
+	cursor: pointer;
 }
