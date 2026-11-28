@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ÆTHER-NET Interactive map</title>
+	<title>Interaktywna mapa sieci ÆTHER-NET</title>
 	<link rel="stylesheet" href="/static/style.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
 </head>
@@ -17,157 +17,156 @@
 	</div>
 	<div style="display: none;">
 		<div id="10">
-			<p>This device serves as the &quot;central hub&quot; for the network. It is the main router for the MARMAK
-				Headquarters which provides connectivity to the LAN of MARMAK.</p>
-			IPv4 addresses on the network:
+			<p>Router pełni rolę &quot;centrum routingu&quot; w sieci. Łączy serwer Katowice z Internetem oraz zapewnia łączność sieci æther z siecią lokalną MARMAK.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.42.69.1/24</li>
 				<li>10.254.254.1/30</li>
 				<li>10.8.0.3/32</li>
 				<li>192.168.0.200/24</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>fd42:69::1/64</li>
 				<li>2a01:111f:4514::1/64</li>
 				<li>2a01:111f:4514:1::1/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>KTW server (over an Ethernet cable)</li>
-				<li>Bubbleam.pl HQ Router (over IPv4 WireGuard)</li>
-				<li>Mail server (over IPv6 WireGuard)</li>
-				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
-				<li>FirmaX-R1 (over an Ethernet cable)</li>
+				<li>Serwer Katowice (kablem Ethernet)</li>
+				<li>Router siedziby Bubbleam.pl (WireGuard po IPv4)</li>
+				<li>Serwer pocztowy (WireGuard po IPv6)</li>
+				<li>Serwer CiscoSzpont-Out (WireGuard po IPv6)</li>
+				<li>FirmaX-R1 (kablem Ethernet)</li>
 			</ul>
 		</div>
 		<div id="11">
-			<p>This server is the main database host, provides most services, aside from the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> site, and serves as the MARMAK HQ data server.</p>
-			IPv4 addresses on the network:
+			<p>Serwer pełni rolę głównej bazy danych, świadczy praktycznie każdą usługę oraz jest głównym serwerem danych dla MARMAK.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.254.254.2/30</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>2a01:111f:4514::2137:2122/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>MARMAK HQ router (over an Ethernet cable)</li>
+				<li>Router siedziby MARMAK (kablem Ethernet)</li>
 			</ul>
 		</div>
 		<div id="12">
-			<p>This router is the heart of an experimental Internet Service Provider called by its codename &quot;Firma X&quot;. It is currently providing IPv4 and IPv6 Internet access to several local peers, as well as to Grupa Karmelek S.A. over an EoIPv6 link going thru half of Poland.</p>
-			<p>Its Internet access is sourced thru 1) a DS-Lite tunnel to an Orange Poland AFTR in Łodź and 2) an L2TP tunnel thru which IPv6 traffic is routed out to Hurricane Electric's TunnelBroker service.</p>
-			IPv4 addresses on the network:
+			<p>Router jest sercem sieci eksperymentalnego dostawcy internetu (ISP), zwanym Firmą X. Świadczy on dostęp do Internetu kilku lokalnym klientom oraz, poprzez tunel EoIP idący przez pół Polski, świadczy też usługi Grupie Karmelek S.A.</p>
+			<p>Ma dostęp do Internetu za sprawą 1) Tunelu DS-Lite połączonego z routerem Orange w Łodzi i 2) Tunelem L2TP do serwera CiscoSzpont-Out, który to z kolei ma dostęp do Internetu za sprawą TunnelBroker od Hurricane Electric.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>192.168.0.245/24</li>
 				<li>10.67.67.2/24</li>
 				<li>155.252.44.1/32</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>2a01:111f:4514:1::2122/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>MARMAK HQ router (over an Ethernet cable)</li>
+				<li>Router siedziby MARMAK (kablem Ethernet)</li>
 				<li>Grupa Karmelek S.A. (over EoIPv6)</li>
 			</ul>
 		</div>
 		<div id="20">
-			<p>This router is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is used as a bridge between the network of the Bubbleam.pl server and the wider æther.</p>
-			IPv4 addressess on the network:
+			<p>Ten router jest własnością i jest operowany przez <a href="mailto:frakom@bubbleam.pl">Franka z Bubbleam.pl</a>. Jest używany jako brama między siecią lokalną, i tym samym serwerem Bubbleam.pl, a resztą sieci æther.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.0.0.1/24</li>
 				<li>10.8.0.1/24</li>
 			</ul>
-			This host is yet to have adopted any IPv6 connectivity.
+			Ten host nie posiada jeszcze łączności w standardzie IPv6.
 			<br>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>MARMAK HQ router (over IPv4 WireGuard)</li>
-				<li>Bubbleam.pl server (over an Ethernet cable)</li>
+				<li>Router siedziby MARMAK (WireGuard po IPv4)</li>
+				<li>Serwer Bubbleam.pl (kablem Ethernet)</li>
 			</ul>
 		</div>
 		<div id="21">
-			<p>This server is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is the production <a href="https://dl.marmak.net.pl">MARMAK Mirror</a> server, as well as providing services for <a href="https://bubbleam.pl">Bubbleam.pl</a></p>
-			IPv4 addressess on the network:
+			<p>Ten serwer jest własnością i jest operowany przez <a href="mailto:frakom@bubbleam.pl">Franka z Bubbleam.pl</a>. Jest serwerem produkcyjnym usługi <a href="https://dl.marmak.net.pl">MARMAK Mirror</a>, ale również świadczy usługi dla <a href="https://bubbleam.pl">Bubbleam.pl</a>.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.0.0.91/24</li>
 			</ul>
-			This host is yet to have adopted any IPv6 connectivity.
+			Ten host nie posiada jeszcze łączności w standardzie IPv6.
 			<br>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>Bubbleam.pl server (over an Ethernet cable)</li>
+				<li>Serwer Bubbleam.pl (kablem Ethernet)</li>
 			</ul>
 		</div>
 		<div id="30">
-			<p>This server acts as the primary mail server for @marmak.net.pl and @kier.ovh e-mail addresses. It is also used to host a few low-priority websites and the web mail interface.</p>
-			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
-			IPv4 addressess on the network:
+			<p>Ten serwer jest głównym serwerem pocztowym dla adresów w domenach @marmak.net.pl i @kier.ovh. Jest także używany do świadczenia kilku niskopriorytetowych stron oraz interfejsu WWW poczty.</p>
+			<p>Jest serwerem wirtualnym Oracle zlokalizowanym we Frankfurcie nad Menem w Niemczech.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.42.70.1/24</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>fd42:70::1/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
-				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
+				<li>Router siedziby MARMAK (WireGuard po IPv6)</li>
+				<li>Serwer CiscoSzpont-Out (WireGuard po IPv6)</li>
 			</ul>
 		</div>
 		<div id="40">
-			<p>This server acts as the IPv6 upstream for the experimental Internet Service Provider codename &quot;Firma X&quot;. It is a bridge between 6in4 and L2TP, over which the Firma X router connects.
-			<p>It is a VPS on Oracle Cloud in the Frankfurt, Germany location.</p>
-			IPv4 addressess on the network:
+			<p>Ten serwer pełni rolę dostępu do Internetu dla eksperymentalnego dostawcy Internetu, zwanym Firmą X. Niejako mostkuje on ruch z L2TP na 6in4, wymagane przez Hurricane Electric.
+			<p>Jest serwerem wirtualnym Oracle zlokalizowanym we Frankfurcie nad Menem w Niemczech.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.42.71.1/24</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>fd42:71::1/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>MARMAK HQ router (over IPv6 WireGuard)</li>
-				<li>Mail server (over IPv6 WireGuard)</li>
+				<li>Router siedziby MARMAK (WireGuard po IPv6)</li>
+				<li>Serwer pocztowy (WireGuard po IPv6)</li>
 			</ul>
 		</div>
 		<div id="50">
-			<p>This router is owned and operated by <a href="https://mily.ovh">mily</a> and used at his residence/Grupa Karmelek S.A. Headquarters.</p>
-			IPv4 addresses on the network:
+			<p>Ten router jest własnością <a href="https://mily.ovh">milego</a> i jest używany w jego miejscu zamieszkania/siedzibie Grupy Karmelek S.A.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>10.67.67.1/24</li>
 				<li>155.252.45.4/32</li>
 				<li>192.168.1.1/24</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>2a01:110f:4e02:e600::/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>mily.ovh server (over an Ethernet cable)</li>
-				<li>FirmaX-R1 (over PPPoE over EoIPv6)</li>
+				<li>Serwer mily.ovh (kablem Ethernet)</li>
+				<li>FirmaX-R1 (przez PPPoE po EoIPv6)</li>
 			</ul>
 		</div>
 		<div id="51">
-			<p>This server provides the <a href="https://mily.ovh">mily.ovh</a> website and related services from Grupa Karmelek S.A.</p>
-			IPv4 addresses on the network:
+			<p>Ten serwer świadczy stronę <a href="https://mily.ovh">mily.ovh</a> i inne powiązane usługi Grupy Karmelek S.A.</p>
+			Adresy IPv4 w sieci:
 			<ul>
 				<li>192.168.1.100/24</li>
 			</ul>
-			IPv6 addresses on the network:
+			Adresy IPv6 w sieci:
 			<ul>
 				<li>2a01:110f:4e02:e600:cad3:ffff:fe99:1428/64</li>
 			</ul>
-			Direct peers:
+			Bezpośrednie połączenia:
 			<ul>
-				<li>Grupa Karmelek S.A. (over an Ethernet cable)</li>
+				<li>Grupa Karmelek S.A. (kablem Ethernet)</li>
 			</ul>
 		</div>
 	</div>
@@ -176,7 +175,7 @@
 			const dataset = new vis.DataSet([
 				{
 					id: 10,
-					label: 'MARMAK HQ router',
+					label: 'Router siedziby MARMAK',
 					title: 'GL.iNet GL-MT6000',
 					description: undefined,
 					shape: 'image',
@@ -185,8 +184,8 @@
 				},
 				{
 					id: 11,
-					label: 'KTW server',
-					title: 'KTW server',
+					label: 'Serwer Katowice',
+					title: 'Serwer Katowice',
 					description: undefined,
 					shape: 'image',
 					image: '/static/server.png',
@@ -203,7 +202,7 @@
 				},
 				{
 					id: 20,
-					label: 'Bubbleam.pl HQ Router',
+					label: 'Router siedziby Bubbleam.pl',
 					title: 'balerouter',
 					description: undefined,
 					shape: 'image',
@@ -212,8 +211,8 @@
 				},
 				{
 					id: 21,
-					label: 'Bubbleam.pl server',
-					title: 'Bubbleam.pl server',
+					label: 'Serwer Bubbleam.pl',
+					title: 'Serwer Bubbleam.pl',
 					description: undefined,
 					shape: 'image',
 					image: '/static/server.png',
@@ -221,8 +220,8 @@
 				},
 				{
 					id: 30,
-					label: 'Mail server',
-					title: 'Mail server',
+					label: 'Serwer pocztowy',
+					title: 'Serwer pocztowy',
 					description: undefined,
 					shape: 'image',
 					image: '/static/server.png',
@@ -230,8 +229,8 @@
 				},
 				{
 					id: 40,
-					label: 'CiscoSzpont-Out server',
-					title: 'CiscoSzpont-Out server',
+					label: 'CiscoSzpont-Out',
+					title: 'CiscoSzpont-Out',
 					description: undefined,
 					shape: 'image',
 					image: '/static/server.png',
@@ -248,7 +247,7 @@
 				},
 				{
 					id: 51,
-					label: 'mily.ovh server',
+					label: 'Serwer mily.ovh',
 					title: 'HP EliteDesk 705 G3',
 					description: undefined,
 					shape: 'image',
@@ -257,16 +256,16 @@
 				},
 			]);
 			const edges = new vis.DataSet([
-				{ from: 10, to: 11, label: "Ethernet cable", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
-				{ from: 12, to: 10, label: "Ethernet cable", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
+				{ from: 10, to: 11, label: "Kabel Ethernet", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
+				{ from: 12, to: 10, label: "Kabel Ethernet", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
 				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
 				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
-				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.8.0.0/24", arrows: "to" },
-				{ from: 20, to: 21, label: "Ethernet cable", description: "10.0.0.0/24" },
-				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
-				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
-				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
-				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
+				{ from: 10, to: 20, label: "WireGuard przez IPv4", description: "10.8.0.0/24", arrows: "to" },
+				{ from: 20, to: 21, label: "Kabel Ethernet", description: "10.0.0.0/24" },
+				{ from: 10, to: 30, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
+				{ from: 10, to: 40, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
+				{ from: 30, to: 40, label: "WireGuard przez IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
+				{ from: 50, to: 51, label: "Kabel Ethernet", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };
