@@ -38,7 +38,6 @@
 			<ul>
 				<li>10.42.69.1/24</li>
 				<li>10.254.254.1/30</li>
-				<li>10.8.0.3/32</li>
 				<li>192.168.0.200/24</li>
 			</ul>
 			IPv6 addresses on the network:
@@ -94,14 +93,16 @@
 			<p>This router is owned and operated by <a href="mailto:frakom@bubbleam.pl">Franek from Bubbleam.pl</a>. It is used as a bridge between the network of the Bubbleam.pl server and the wider æther.</p>
 			IPv4 addresses on the network:
 			<ul>
+				<li>10.42.67.1/24</li>
 				<li>10.0.0.1/24</li>
-				<li>10.8.0.1/24</li>
 			</ul>
 			This host is yet to have adopted any IPv6 connectivity.
 			<br>
 			Direct peers:
 			<ul>
 				<li>MARMAK HQ router (over IPv4 WireGuard)</li>
+				<li>Mail server (over IPv4 WireGuard)</li>
+				<li>CiscoSzpont-Out server (over IPv4 WireGuard)</li>
 				<li>Bubbleam.pl server (over an Ethernet cable)</li>
 			</ul>
 		</div>
@@ -276,7 +277,9 @@
 				{ from: 12, to: 10, label: "Ethernet cable", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
 				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
 				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
-				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.8.0.0/24", arrows: "to" },
+				{ from: 10, to: 20, label: "WireGuard over IPv4", description: "10.42.69.1/32\n10.42.67.1/32" },
+				{ from: 20, to: 30, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.70.1/32" },
+				{ from: 20, to: 40, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.71.1/32" },
 				{ from: 20, to: 21, label: "Ethernet cable", description: "10.0.0.0/24" },
 				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
 				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },

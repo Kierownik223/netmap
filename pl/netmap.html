@@ -37,7 +37,6 @@
 			<ul>
 				<li>10.42.69.1/24</li>
 				<li>10.254.254.1/30</li>
-				<li>10.8.0.3/32</li>
 				<li>192.168.0.200/24</li>
 			</ul>
 			Adresy IPv6 w sieci:
@@ -93,14 +92,16 @@
 			<p>Ten router jest własnością i jest operowany przez <a href="mailto:frakom@bubbleam.pl">Franka z Bubbleam.pl</a>. Jest używany jako brama między siecią lokalną, i tym samym serwerem Bubbleam.pl, a resztą sieci æther.</p>
 			Adresy IPv4 w sieci:
 			<ul>
+				<li>10.42.67.1/24</li>
 				<li>10.0.0.1/24</li>
-				<li>10.8.0.1/24</li>
 			</ul>
 			Ten host nie posiada jeszcze łączności w standardzie IPv6.
 			<br>
 			Bezpośrednie połączenia:
 			<ul>
 				<li>Router siedziby MARMAK (WireGuard po IPv4)</li>
+				<li>Serwer pocztowy (WireGuard po IPv4)</li>
+				<li>Serwer CiscoSzpont-Out (WireGuard po IPv4)</li>
 				<li>Serwer Bubbleam.pl (kablem Ethernet)</li>
 			</ul>
 		</div>
@@ -275,7 +276,9 @@
 				{ from: 12, to: 10, label: "Kabel Ethernet", description: "192.168.0.0/24\n2a01:111f:4514:1::/64" },
 				{ from: 12, to: 40, label: "L2TP", description: "10.210.210.2/32" },
 				{ from: 12, to: 50, label: "PPPoE/EoIPv6", description: "10.67.67.0/24" },
-				{ from: 10, to: 20, label: "WireGuard przez IPv4", description: "10.8.0.0/24", arrows: "to" },
+				{ from: 10, to: 20, label: "WireGuard przez IPv4", description: "10.42.69.1/32\n10.42.67.1/32" },
+				{ from: 20, to: 30, label: "WireGuard przez IPv4", description: "10.42.67.1/32\n10.42.70.1/32" },
+				{ from: 20, to: 40, label: "WireGuard przez IPv4", description: "10.42.67.1/32\n10.42.71.1/32" },
 				{ from: 20, to: 21, label: "Kabel Ethernet", description: "10.0.0.0/24" },
 				{ from: 10, to: 30, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
 				{ from: 10, to: 40, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
