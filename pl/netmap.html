@@ -185,6 +185,21 @@
 				<li>Grupa Karmelek S.A. (kablem Ethernet)</li>
 			</ul>
 		</div>
+		<div id="60">
+			<p>Ten serwer świadczy stronę <a href="https://karol.marmak.net.pl">karol.marmak.net.pl</a> i inne powiązane usługi Karola115.</p>
+			Adresy IPv4 w sieci:
+			<ul>
+				<li>10.42.42.42/24</li>
+			</ul>
+			Adresy IPv6 w sieci:
+			<ul>
+				<li>fd42:42::42/64</li>
+			</ul>
+			Bezpośrednie połączenia:
+			<ul>
+				<li>Router siedziby MARMAK (WireGuard po IPv4)</li>
+			</ul>
+		</div>
 	</div>
 	<script>
 		(function () {
@@ -270,6 +285,15 @@
 					image: '/static/server.png',
 					size: 30
 				},
+				{
+					id: 60,
+					label: 'Serwer Karol115',
+					title: 'Raspberry Pi 4B 2GB',
+					description: undefined,
+					shape: 'image',
+					image: '/static/server.png',
+					size: 30
+				},
 			]);
 			const edges = new vis.DataSet([
 				{ from: 10, to: 11, label: "Kabel Ethernet", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
@@ -283,7 +307,8 @@
 				{ from: 10, to: 30, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
 				{ from: 10, to: 40, label: "WireGuard przez IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
 				{ from: 30, to: 40, label: "WireGuard przez IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
-				{ from: 50, to: 51, label: "Kabel Ethernet", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
+				{ from: 50, to: 51, label: "Kabel Ethernet", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"},
+				{ from: 60, to: 10, label: "WireGuard przez IPv4", description: "10.42.67.1/32\n10.42.42.42/32" },
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };

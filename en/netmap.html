@@ -50,6 +50,7 @@
 			<ul>
 				<li>KTW server (over an Ethernet cable)</li>
 				<li>Bubbleam.pl HQ Router (over IPv4 WireGuard)</li>
+				<li>Karol115 server (over IPv4 WireGuard)</li>
 				<li>Mail server (over IPv6 WireGuard)</li>
 				<li>CiscoSzpont-Out server (over IPv6 WireGuard)</li>
 				<li>FirmaX-R1 (over an Ethernet cable)</li>
@@ -186,6 +187,21 @@
 				<li>Grupa Karmelek S.A. (over an Ethernet cable)</li>
 			</ul>
 		</div>
+		<div id="60">
+			<p>This server provides the <a href="https://karol.marmak.net.pl">karol.marmak.net.pl</a> website and related services from Karol115.</p>
+			IPv4 addresses on the network:
+			<ul>
+				<li>10.42.42.42/24</li>
+			</ul>
+			IPv6 addresses on the network:
+			<ul>
+				<li>fd42:42::42/64</li>
+			</ul>
+			Direct peers:
+			<ul>
+				<li>MARMAK HQ Router (over IPv4 WireGuard)</li>
+			</ul>
+		</div>
 	</div>
 	<script>
 		(function () {
@@ -271,6 +287,15 @@
 					image: '/static/server.png',
 					size: 30
 				},
+				{
+					id: 51,
+					label: 'Karol115 server',
+					title: 'Raspberry Pi 4B 2GB',
+					description: undefined,
+					shape: 'image',
+					image: '/static/server.png',
+					size: 30
+				},
 			]);
 			const edges = new vis.DataSet([
 				{ from: 10, to: 11, label: "Ethernet cable", description: "10.254.254.0/30\n2a01:111f:4514::/64" },
@@ -284,7 +309,8 @@
 				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
 				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
 				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
-				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"}
+				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"},
+				{ from: 60, to: 10, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.42.42/32" },
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };
