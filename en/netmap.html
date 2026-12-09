@@ -320,10 +320,9 @@
 			const nodes = { nodes: dataset, edges: edges };
 			const options = {
 				physics: {
-					barnesHut: {
-						gravitationalConstant: -10000,
-						springConstant: .01,
-						springLength: 500
+					solver: 'repulsion',
+					repulsion: {
+						nodeDistance: 300
 					}
 				},
 				nodes: {
