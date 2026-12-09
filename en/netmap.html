@@ -288,7 +288,7 @@
 					size: 30
 				},
 				{
-					id: 51,
+					id: 60,
 					label: 'Karol115 server',
 					title: 'Raspberry Pi 4B 2GB',
 					description: undefined,
@@ -307,10 +307,14 @@
 				{ from: 20, to: 40, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.71.1/32" },
 				{ from: 20, to: 21, label: "Ethernet cable", description: "10.0.0.0/24" },
 				{ from: 10, to: 30, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.70.0/24\nfd42:69::1/128\nfd42:70::/64" },
+				{ from: 10, to: 50, label: "WireGuard over IPv4v6", description: "10.42.69.1/32\n10.21.37.0/24\nfd42:69::1/128\nfd21:37::/64" },
+				{ from: 20, to: 50, label: "WireGuard over IPv4", description: "10.42.70.1/32\n10.21.37.0/24\nfd42:70::1/128\nfd21:37::/64" },
+				{ from: 30, to: 50, label: "WireGuard over IPv4v6", description: "10.42.71.1/32\n10.21.37.0/24\nfd42:71::1/128\nfd21:37::/64" },
+				{ from: 40, to: 50, label: "WireGuard over IPv4v6", description: "10.42.67.1/32\n10.21.37.0/24\nfd42:67::1/128\nfd21:37::/64" },
 				{ from: 10, to: 40, label: "WireGuard over IPv6", description: "10.42.69.1/32\n10.42.71.0/24\nfd42:69::1/128\nfd42:71::/64" },
 				{ from: 30, to: 40, label: "WireGuard over IPv6", description: "10.42.70.0/24\n10.42.71.0/24\nfd42:70::/64\nfd42:71::/64" },
 				{ from: 50, to: 51, label: "Ethernet cable", description: "192.168.1.0/24\n2a01:110f:4e02:e600::/64"},
-				{ from: 60, to: 10, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.42.42/32" },
+				{ from: 60, to: 10, label: "WireGuard over IPv4", description: "10.42.67.1/32\n10.42.42.42/32", arrows: "to" },
 			]);
 			const parent = document.getElementById('main');
 			const nodes = { nodes: dataset, edges: edges };
@@ -319,7 +323,7 @@
 					barnesHut: {
 						gravitationalConstant: -10000,
 						springConstant: .01,
-						springLength: 100
+						springLength: 500
 					}
 				},
 				nodes: {
